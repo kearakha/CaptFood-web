@@ -1,0 +1,110 @@
+/* assets/css/global.css */
+
+/* --- RESET DASAR --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f7f7f7; /* Latar belakang aplikasi */
+    color: #333;
+    padding-bottom: 60px; /* Ruang di bawah agar konten tidak tertutup footer */
+}
+
+/* --- HEADER APLIKASI (Navbar Atas) --- */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    position: sticky; 
+    top: 0;
+    z-index: 500;
+}
+
+.app-logo {
+    font-size: 20px;
+    font-weight: 800;
+    color: #333;
+}
+
+.header-icons i {
+    /* Mengubah warna agar lebih menonjol seperti di wireframe (gunakan warna dark/black) */
+    color: #333; 
+    font-size: 22px; 
+    margin-left: 20px;
+}
+
+/* --- FOOTER NAVIGASI (Footbar Bawah) --- */
+.app-footer-nav {
+    position: fixed; 
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background-color: #fff;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 10px;
+    z-index: 1000;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #8e8e93; 
+    font-size: 11px;
+    /* Memberi ruang agar item tidak terlalu rapat dengan tombol tengah */
+    flex-grow: 1; 
+}
+
+.nav-item i {
+    font-size: 20px;
+    margin-bottom: 3px;
+}
+
+.nav-item.active {
+    color: #007aff;
+}
+
+/* --- STYLING SPESIFIK TOMBOL SCAN (Tengah) --- */
+.nav-scan-btn {
+    /* Menghilangkan teks "Scan" dari footbar */
+    flex-direction: row; 
+    
+    /* Membuat area tombol melingkar besar */
+    position: absolute; /* Posisikan relatif terhadap footer */
+    top: -30px; /* Tarik ke atas, keluar dari batas footer */
+    left: 50%;
+    transform: translateX(-50%); /* Pusatkan secara horizontal */
+    
+    width: 60px;
+    height: 60px;
+    border-radius: 50%; /* Lingkaran sempurna */
+    background-color: #007aff; /* Warna biru primary */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    
+    /* Memastikan ikon di tengah */
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-scan-btn i {
+    color: white !important; /* Ikon scan harus putih */
+    font-size: 28px; /* Ukuran ikon besar */
+    margin: 0;
+}
+
+.nav-scan-btn span {
+    display: none; /* Sembunyikan teks 'Scan' */
+}
