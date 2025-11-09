@@ -15,13 +15,13 @@ Ini adalah repositori untuk pengembangan aplikasi web CaptFood, versi web dari w
 
 Kami menggunakan struktur folder yang memisahkan aset umum dan halaman spesifik tim.
 
-| Folder/File | Deskripsi | Kepemilikan Utama |
-| :--- | :--- | :--- |
-| `index.html` | Halaman *landing* utama. Biasanya diarahkan ke Dashboard. | Bersama |
-| `assets/css/global.css` | Semua **styling dasar** yang digunakan di semua halaman (header, footer navigasi, tombol, typography). | Bersama |
-| `assets/js/state.js` | Logika JavaScript untuk manajemen **data bersama** menggunakan `localStorage` (data kalori harian, daftar belanja). | Bersama |
-| `pages/tracking/` | Modul **Pelacakan dan Perencanaan Harian** (Dashboard & Shop). | **Rakha** |
-| `pages/input/` | Modul **Input dan Analisis Data** (Scan & Recommendation/Result). | **Rafiq** |
+| Folder/File             | Deskripsi                                                                                                           | Kepemilikan Utama |
+| :---------------------- | :------------------------------------------------------------------------------------------------------------------ | :---------------- |
+| `index.html`            | Halaman _landing_ utama. Biasanya diarahkan ke Dashboard.                                                           | Bersama           |
+| `assets/css/global.css` | Semua **styling dasar** yang digunakan di semua halaman (header, footer navigasi, tombol, typography).              | Bersama           |
+| `assets/js/state.js`    | Logika JavaScript untuk manajemen **data bersama** menggunakan `localStorage` (data kalori harian, daftar belanja). | Bersama           |
+| `pages/tracking/`       | Modul **Pelacakan dan Perencanaan Harian** (Dashboard & Shop).                                                      | **Rakha**         |
+| `pages/input/`          | Modul **Input dan Analisis Data** (Scan & Recommendation/Result).                                                   | **Rafiq**         |
 
 ## 🧑‍💻 Pembagian Tugas Tim
 

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaptFood - Dashboard</title>
+    
+    <link rel="stylesheet" href="../../assets/css/global.css">
+    
+    </head>
+<body>
+    <header class="app-header">
+        <div class="header-user">
+            </div>
+    </header>
+
+    <main class="dashboard-main">
+        <section class="calorie-plan-card">
+            <h3>Today's Plan</h3>
+            <div id="target-calorie">2500</div> <div id="consumed-calorie">0</div>  <div class="calorie-progress-bar">
+                <div id="calorie-progress-fill" class="calorie-progress-fill"></div>
+                </div>
+
+            <div class="nutrition-summary">
+                <div class="nutrient-item">
+                    <span id="carb-count">0</span>
+                    <small>Carb</small>
+                </div>
+                </div>
+        </section>
+
+        <section class="quick-actions">
+            <button id="try-ai-recommendation-btn">Try AI recommendation</button>
+            <button id="scan-page-btn">Scan</button>
+        </section>
+
+        <section class="meal-log">
+            <h4>Breakfast</h4>
+            <div id="breakfast-items">
+                <button class="add-meal-btn" data-meal="breakfast">+</button>
+            </div>
+
+            <h4>Lunch</h4>
+            <div id="lunch-items">
+                <button class="add-meal-btn" data-meal="lunch">+</button>
+            </div>
+            
+            </section>
+        
+    </main>
+
+    <footer class="app-footer-nav">
+        </footer>
+    
+    <div id="add-to-modal" class="modal">
+        <div class="modal-content add-to-options">
+            <p style="text-align: center; margin-bottom: 15px;">**Add to?**</p>
+            <button class="modal-option" data-time="Breakfast">Breakfast</button>
+            <button class="modal-option" data-time="Lunch">Lunch</button>
+            <button class="modal-option" data-time="Dinner">Dinner</button>
+            <button class="modal-option" data-time="Snack">Snack</button>
+        </div>
+    </div>
+    
+    <div id="notify-me-modal" class="modal">
+        <div class="modal-content" style="text-align: center;">
+            <p style="font-size: 24px;">**Notify Me**</p>
+            <div style="font-size: 48px; margin: 20px 0;">19 : 30</div>
+            <button id="close-notify-me" class="btn-primary">Set Time</button>
+        </div>
+    </div>
+
+    <script src="../../assets/js/state.js"></script>
+    
+    <script src="dashboard.js"></script>
+</body>
+</html>

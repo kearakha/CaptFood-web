@@ -1,0 +1,176 @@
+/* assets/css/global.css */
+
+/* --- RESET & FONT DASAR --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; /* Font iOS-like */
+}
+
+body {
+    background-color: #f7f7f7; /* Warna latar belakang aplikasi */
+    color: #333;
+    padding-bottom: 60px; /* Jarak agar footbar tidak menutupi konten */
+}
+
+/* --- TOMBOL UMUM & INPUT --- */
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Tombol Biru Primer */
+.btn-primary {
+    background-color: #007aff; /* Warna biru khas iOS */
+    color: white;
+}
+
+/* --- FOOTER NAVIGASI (Footbar) --- */
+.app-footer-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background-color: #fff;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 10px;
+    z-index: 1000;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #8e8e93; /* Warna abu-abu default */
+    font-size: 12px;
+}
+
+.nav-item.active {
+    color: #007aff; /* Warna aktif */
+}
+
+/* --- MODAL (Pop-up) --- */
+.modal {
+    display: none; /* Default tersembunyi */
+    position: fixed;
+    z-index: 1001; /* Di atas footbar */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4); /* Backdrop gelap */
+    /* Untuk memposisikan konten modal di tengah */
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    padding: 20px;
+    border-radius: 12px;
+    width: 80%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Styling spesifik untuk Pop-up 'Add to?' (seperti di wireframe) */
+.add-to-options button {
+    width: 100%;
+    margin-bottom: 10px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+}/* assets/css/global.css */
+
+/* --- TATA LETAK DASHBOARD UTAMA --- */
+.dashboard-main {
+    padding: 20px;
+}
+
+.quick-actions {
+    display: flex;
+    gap: 10px; /* Jarak antar tombol */
+    margin-bottom: 25px;
+}
+
+.quick-actions button {
+    flex: 1; /* Membuat kedua tombol berbagi lebar yang sama */
+    padding: 15px 10px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    color: #007aff;
+}
+
+/* --- LOG HARIAN MAKANAN (MEAL LOG) --- */
+.meal-log h4 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.add-meal-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 20px;
+    background-color: #e9e9e9;
+    color: #007aff;
+    border: 1px dashed #ccc; /* Gaya garis putus-putus */
+    margin-top: 10px;
+}
+
+/* --- KARTU RENCANA KALORI (Sesuai Wireframe) --- */
+.calorie-plan-card {
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* Sedikit bayangan */
+    text-align: center;
+}
+
+.calorie-plan-card h3 {
+    font-size: 14px;
+    color: #8e8e93;
+    margin-bottom: 5px;
+}
+
+#target-calorie {
+    font-size: 36px;
+    font-weight: 700;
+    color: #333;
+    display: inline-block;
+    margin-right: 10px;
+}
+
+#consumed-calorie {
+    font-size: 18px;
+    font-weight: 500;
+    color: #8e8e93;
+}
+
+/* --- PROGRESS BAR KALORI --- */
+.calorie-progress-bar {
+    width: 100%;
+    height: 10px;
+    background-color: #e9e9e9;
+    border-radius: 5px;
+    margin: 15px 0;
+    overflow: hidden; /* Penting untuk animasi progress */
+}
+
+.calorie-progress-fill {
+    height: 100%;
+    width: 0%; /* Diubah oleh JavaScript */
+    background-color: #34c759; /* Warna hijau untuk progress */
+    transition: width 0.5s ease-in-out; /* Animasi saat progress berubah */
+}
