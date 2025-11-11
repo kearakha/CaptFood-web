@@ -1,0 +1,308 @@
+/* assets/css/dashboard.css */
+
+/* ------------------------------------------------------------------- */
+/* --- TATA LETAK DASHBOARD UTAMA & KONTEN --- */
+/* ------------------------------------------------------------------- */
+.dashboard-main {
+    padding: 20px;
+    padding-top: 20px; 
+}
+
+/* --- TODAY'S PLAN CARD --- */
+.todays-plan-card {
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.todays-plan-card h3 {
+    font-size: 14px;
+    color: #8e8e93;
+    margin-bottom: 15px;
+}
+
+.plan-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.calorie-display {
+    text-align: left;
+}
+
+.calorie-display span {
+    font-size: 48px;
+    font-weight: 700;
+    color: #333;
+    display: block;
+}
+
+.calorie-display small {
+    display: block;
+    font-size: 14px;
+    color: #8e8e93;
+    margin-top: 5px;
+}
+
+.calorie-graph-placeholder {
+    width: 70px;
+    height: 70px;
+    background-color: #e0e0e0;
+    border-radius: 50%;
+    /* Placeholder Icon Styling */
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.calorie-graph-placeholder i {
+    font-size: 2.2em; /* Ukuran ikon api yang besar */
+    color: #ff9500; /* Warna oranye atau merah untuk api */
+}
+
+/* Progress Bar */
+.calorie-progress-bar {
+    height: 8px;
+    background-color: #e0e0e0;
+    border-radius: 4px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.calorie-progress-fill {
+    height: 100%;
+    width: 0%; /* Contoh: Akan diatur oleh JS */
+    background-color: #007aff;
+    transition: width 0.5s ease;
+}
+
+
+/* --- GOALS NUTRISI --- */
+.nutrition-goals-container h3 {
+    font-size: 18px;
+    margin-top: 0px; 
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.goals-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.goal-card {
+    flex: 1; 
+    background-color: white;
+    padding: 15px 10px; 
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    width: 500px;
+}
+
+.goal-icon {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 5px;
+    background-color: #e0e0e0; 
+    border-radius: 50%;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #666666;
+    font-size: 18px;
+}
+
+.goal-title {
+    font-size: 13px;
+    color: #333;
+    font-weight: 600;
+}
+
+.goal-status {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.goal-status[data-status="over"] {
+    color: #ff3b30;
+}
+
+.goal-status[data-status="left"] {
+    color: #34c759;
+}
+
+
+/* --- MEAL QUICK ACCESS BUTTONS (4 Tombol dengan Ikon) --- */
+.meal-quick-access {
+    display: grid; 
+    grid-template-columns: 1fr 1fr 1fr 1fr; /* 4 kolom */
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.meal-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 5px;
+    font-size: 12px; /* Disesuaikan agar muat 4 tombol */
+    background-color: #fff;
+    border: 1px solid #ddd;
+    color: #333;
+    font-weight: 500;
+    border-radius: 12px;
+}
+
+.meal-icon {
+    width: 35px; /* Disesuaikan agar muat 4 tombol */
+    height: 35px;
+    background-color: #e0e0e0;
+    border-radius: 50%;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #666;
+    font-size: 18px;
+}
+
+
+/* --- AI RECOMMENDATION SECTION (Scrollable) --- */
+.ai-recommendation-section h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.recommendation-cards-container {
+    display: flex; 
+    overflow-x: auto; 
+    -webkit-overflow-scrolling: touch; 
+    gap: 15px;
+    padding-bottom: 10px;
+    padding-left: 2px; /* Sedikit padding agar kartu pertama tidak menempel */
+}
+
+/* Sembunyikan scrollbar bawaan */
+.recommendation-cards-container::-webkit-scrollbar {
+    display: none;
+}
+.recommendation-cards-container {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+
+.recommendation-card {
+    flex-shrink: 0; 
+    width: 160px; /* Lebar setiap kartu rekomendasi (Sedikit lebih besar) */
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    padding: 10px;
+    text-align: center;
+}
+
+.reco-image-placeholder {
+    width: 100%;
+    height: 90px;
+    background-color: #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.reco-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.reco-details {
+    font-size: 11px;
+    color: #8e8e93;
+}
+
+
+/* --- RECENT LOGGED SECTION --- */
+.recent-logged-section h3 {
+    font-size: 18px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.logged-item {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+
+.logged-image-placeholder {
+    width: 60px;
+    height: 60px;
+    background-color: #e0e0e0;
+    border-radius: 8px;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.logged-details {
+    flex-grow: 1;
+    text-align: left;
+}
+
+.logged-food-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+}
+
+.logged-meal-type {
+    font-size: 11px;
+    color: #8e8e93;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.logged-calorie {
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+    margin-top: 5px;
+}
+
+.logged-nutrients {
+    font-size: 11px;
+    color: #8e8e93;
+}
+
+.logged-nutrients i {
+    margin-left: 5px;
+    margin-right: 2px;
+    color: #666;
+}
+
+.logged-time {
+    font-size: 12px;
+    font-weight: 600;
+    color: #007aff;
+    flex-shrink: 0;
+    padding: 5px 10px;
+    background-color: #eaf6ff;
+    border-radius: 5px;
+}

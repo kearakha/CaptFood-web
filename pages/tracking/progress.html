@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaptFood - Progress</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"> 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script> 
+    
+    <link rel="stylesheet" href="../../assets/css/global.css">
+    <link rel="stylesheet" href="../../assets/css/progress.css"> 
+    
+    <style>
+    /* ------------------- MODAL STYLING ------------------- */
+    .modal {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background-color: rgba(0, 0, 0, 0.5); 
+        display: flex; justify-content: center; align-items: center; 
+        z-index: 1000; /* PENTING: Pastikan di atas semua konten lain */
+    }
+    .modal-content {
+        background: white; padding: 25px; border-radius: 8px; 
+        text-align: center; position: relative; width: 80%; max-width: 350px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    .close-btn {
+        position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer;
+    }
+    #new-weight-input, #new-target-input {
+        width: 100%; padding: 10px; margin-top: 15px; border: 1px solid #ccc; border-radius: 4px;
+        font-size: 16px; text-align: center; box-sizing: border-box;
+    }
+    .btn-primary.mt-3 {
+        margin-top: 15px;
+    }
+
+    /* ------------------- Z-INDEX & PADDING FIX ------------------- */
+    .progress-main {
+        padding-top: 80px; /* MENAMBAH PADDING ATAS (SOLUSI PADDING HILANG) */
+        padding-bottom: 100px;
+        /* Tambahkan padding horizontal sesuai kebutuhan Anda, contoh: */
+        padding-left: 15px;
+        padding-right: 15px;
+        position: relative;
+        z-index: 1; 
+    }
+    
+    /* Memastikan tombol dapat diklik (SOLUSI TOMBOL GABISA DI PENCET) */
+    .metric-card button {
+        position: relative; 
+        z-index: 5;
+        cursor: pointer; 
+    }
+    </style>
+</head>
+<body>
+    
+    <div id="header-placeholder"></div>
+
+    <main class="progress-main">
+        
+        <div class="progress-title-section">
+            <h1>Perkembangan Saya</h1>
+            <p>Lihat tren dan metrik tubuh Anda dari waktu ke waktu.</p>
+        </div>
+
+        <div class="time-filter-toggle">
+            <button class="filter-btn active" data-period="weekly">Mingguan</button>
+            <button class="filter-btn" data-period="monthly">Bulanan</button>
+        </div>
+        
+        <div class="progress-card daily-summary-card">
+            <h3 class="card-title">Ringkasan Nutrisi Harian</h3>
+            
+            <div class="date-filter-section">
+                <button id="prev-day-btn" class="nav-day-btn"><i class="fas fa-chevron-left"></i></button>
+                <span id="current-date-display" class="date-display">Hari Ini</span>
+                <button id="next-day-btn" class="nav-day-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            
+            <div class="daily-summary-content">
+                <div class="daily-macro-grid">
+                    <div class="daily-macro-item">
+                        <span class="macro-value" id="daily-calorie">2000</span>
+                        <small class="macro-label">Kalori</small>
+                    </div>
+                    <div class="daily-macro-item">
+                        <span class="macro-value" id="daily-protein">150g</span>
+                        <small class="macro-label">Protein</small>
+                    </div>
+                    <div class="daily-macro-item">
+                        <span class="macro-value" id="daily-carbs">250g</span>
+                        <small class="macro-label">Karbo</small>
+                    </div>
+                    <div class="daily-macro-item">
+                        <span class="macro-value" id="daily-fat">60g</span>
+                        <small class="macro-label">Lemak</small>
+                    </div>
+                </div>
+
+                <div class="daily-nutrient-chart">
+                    <h4 class="sub-card-title-small">Rasio Makro</h4>
+                    <div class="chart-container-small">
+                        <canvas id="nutrient-breakdown-chart"></canvas> <div class="chart-placeholder">[Donut]</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-card body-metrics-card">
+            <h3 class="card-title">Metrik Tubuh</h3>
+            
+            <div class="metrics-summary-grid three-columns">
+                <div class="metric-card current-weight-card">
+                    <p class="metric-label">Berat Saat Ini</p>
+                    <span class="metric-value" id="current-weight">75.0</span>
+                    <small class="metric-unit">kg</small>
+                    <button id="update-weight-btn" class="btn-sm btn-primary mt-2">Ubah Berat</button>
+                </div>
+                <div class="metric-card goal-weight-card"> <p class="metric-label">Target Berat</p>
+                    <span class="metric-value" id="goal-weight">65.0</span>
+                    <small class="metric-unit">kg</small>
+                    <button id="update-target-btn" class="btn-sm btn-secondary mt-2">Ubah Target</button>
+                </div>
+                <div class="metric-card bmi-card">
+                    <p class="metric-label">BMI</p>
+                    <span class="metric-value" id="current-bmi">24.5</span>
+                    <small class="metric-unit" id="bmi-status">Normal</small>
+                </div>
+            </div>
+            
+            <h4 class="sub-card-title">Tren Berat Badan</h4>
+            <div class="chart-container chart-padding-top"> <canvas id="weight-trend-chart"></canvas> 
+                <div class="chart-placeholder">[Placeholder Grafik Berat]</div>
+            </div>
+        </div>
+        
+        <div class="progress-card trend-card">
+            <h3 class="card-title">Tren Kalori Rata-Rata</h3>
+            <div class="chart-container chart-padding-top"> <canvas id="calorie-trend-chart"></canvas> 
+                <div class="chart-placeholder">[Placeholder Grafik Kalori]</div>
+            </div>
+        </div>
+        
+    </main>
+    
+    <div id="weight-update-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span id="close-weight-modal" class="close-btn">&times;</span>
+            <h2>Masukkan Berat Baru</h2>
+            <input type="number" id="new-weight-input" placeholder="Contoh: 75.5" step="0.1" required> 
+            <button id="save-weight-btn" class="btn-primary mt-3">Simpan</button>
+        </div>
+    </div>
+
+    <div id="target-update-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span id="close-target-modal" class="close-btn">&times;</span>
+            <h2>Masukkan Target Berat Baru</h2>
+            <input type="number" id="new-target-input" placeholder="Contoh: 65.0" step="0.1" required> 
+            <button id="save-target-btn" class="btn-primary mt-3">Simpan Target</button>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+    
+    <script src="../../assets/js/layout.js"></script> 
+    <script src="../../assets/js/state.js"></script> 
+    <script src="progress.js"></script>
+    
+</body>
+</html>

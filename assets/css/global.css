@@ -1,17 +1,19 @@
 /* assets/css/global.css */
 
-/* --- RESET & FONT DASAR --- */
+/* ------------------------------------------------------------------- */
+/* --- 1. RESET DASAR & GLOBAL --- */
+/* ------------------------------------------------------------------- */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; /* Font iOS-like */
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
 body {
-    background-color: #f7f7f7; /* Warna latar belakang aplikasi */
+    background-color: #f7f7f7;
     color: #333;
-    padding-bottom: 60px; /* Jarak agar footbar tidak menutupi konten */
+    padding-bottom: 80px; /* Ruang agar footbar tidak menutupi konten */
 }
 
 /* --- TOMBOL UMUM & INPUT --- */
@@ -23,55 +25,200 @@ button {
     font-weight: 600;
 }
 
-/* Tombol Biru Primer */
 .btn-primary {
-    background-color: #007aff; /* Warna biru khas iOS */
+    background-color: #007aff;
     color: white;
 }
 
-/* --- FOOTER NAVIGASI (Footbar) --- */
-.app-footer-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 60px;
-    background-color: #fff;
-    border-top: 1px solid #ddd;
+/* ------------------------------------------------------------------- */
+/* --- 2. HEADER (NAVBAR ATAS) --- */
+/* ------------------------------------------------------------------- */
+.app-header {
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
-    padding: 0 10px;
-    z-index: 1000;
+    padding: 15px 20px;
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    position: sticky; 
+    top: 0;
+    z-index: 500;
 }
 
-.nav-item {
+.app-logo {
+    font-size: 20px;
+    font-weight: 800;
+    color: #333;
+}
+
+.header-icons i {
+    color: #333; 
+    font-size: 22px; 
+    margin-left: 20px;
+}
+.header-dropdown {
+    position: absolute;
+    top: 40px;          
+    right: 0;           
+    width: 250px;
+    background-color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    z-index: 2000;       
+    overflow: hidden;
+    color: #333;
+    /* Tambahan agar dropdown akun tampil di bawah tombol user */
+}
+
+.notification-container, .profile-container {
+    position: relative; /* PENTING: Untuk memposisikan dropdown */
+    display: inline-block;
+}
+
+.notification-dropdown {
+    position: absolute;
+    top: 40px;          /* Jarak di bawah ikon */
+    right: 0;           /* Rata kanan dengan ikon */
+    width: 250px;
+    background-color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    z-index: 2000;       /* Pastikan di atas semua konten */
+    overflow: hidden;
+    color: #333;
+}
+
+.dropdown-header {
+    padding: 10px 15px;
+    font-weight: bold;
+    border-bottom: 1px solid #eee;
+    background-color: #f7f7f7;
+}
+
+.dropdown-item {
+    display: flex; /* Untuk ikon dan teks */
+    align-items: center;
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    text-decoration: none; /* Hapus underline link */
+    color: #333;
+    font-size: 0.95em;
+}
+
+.dropdown-item:hover {
+    background-color: #f0f0f0;
+}
+
+.dropdown-footer {
+    padding: 10px 15px;
+    text-align: center;
+    color: #007aff;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+
+.logout-link {
+    color: #ff3b30; /* Warna merah untuk Logout */
+    font-weight: bold;
+}
+
+/* ------------------------------------------------------------------- */
+/* --- 3. FOOTER (NAVIGASI BAWAH) --- */
+/* ------------------------------------------------------------------- */
+.app-footer-nav {
+    display: flex;
+    justify-content: space-around; /* Menyebar item */
+    align-items: flex-start; /* Item pinggir diletakkan di bagian atas (karena tombol tengah naik) */
+    
+    position: fixed; /* Membuat footer menempel di bagian bawah viewport */
+    bottom: 0;
+    width: 100%;
+    /* Jika Anda ingin membatasi lebar agar terlihat seperti di HP pada desktop: */
+    /* max-width: 500px; */ 
+    height: 70px; /* Tinggi total kotak footer */
+    background-color: white;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1); /* Bayangan di atas */
+    z-index: 1000; /* Pastikan selalu di atas konten lain */
+    
+    /* Tambahan: Pusatkan footer di tengah layar jika max-width digunakan */
+    /* left: 50%; */ 
+    /* transform: translateX(-50%); */
+}
+
+/* GAYA ITEM NAVIGASI KECIL (Dashboard & Progress) */
+.app-footer-nav .nav-item {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    color: #666;
     text-decoration: none;
-    color: #8e8e93; /* Warna abu-abu default */
-    font-size: 12px;
+    padding: 10px 5px 5px 5px; 
+    height: 100%;
+    flex-grow: 1; 
 }
 
-.nav-item.active {
-    color: #007aff; /* Warna aktif */
+.app-footer-nav .nav-item i {
+    font-size: 1.4em; /* Meningkatkan ukuran ikon (misal, 1.4 kali ukuran teks normal) */
+    margin-bottom: 3px; /* Jarak antara ikon dan teks */
 }
 
-/* --- MODAL (Pop-up) --- */
+/* Warna aktif untuk item navigasi */
+.app-footer-nav .nav-item.active {
+    color: #007aff; /* Warna biru */
+}
+
+/* GAYA KHUSUS TOMBOL SCAN/KAMERA BESAR */
+.nav-scan-btn {
+    /* Bentuk Lingkaran */
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background-color: #007aff; /* Warna biru utama */
+    color: white;
+    
+    /* Posisikan di atas footer */
+    position: absolute;
+    top: -35px; /* Angkat tombol 25px dari tepi atas footer */
+    left: 50%;
+    transform: translateX(-50%); /* Pusatkan tombol secara horizontal */
+    
+    /* Efek Visual */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 5px solid white; /* Border putih agar tombol lebih menonjol dari background */
+    z-index: 1001; /* Pastikan di atas kotak footer */
+}
+
+.nav-scan-btn i {
+    font-size: 2.0em; /* Pastikan ikon di tengah berukuran besar (jika 1.8em dirasa kurang, tingkatkan ke 2.0em) */
+    color: white; /* Ikon ini harus putih sesuai background tombol */
+}
+
+/* Pastikan tombol scan tidak menampilkan teks */
+.nav-scan-btn span {
+    display: none; 
+    
+}
+
+/* ------------------------------------------------------------------- */
+/* --- 4. MODAL (POP-UP) --- */
+/* ------------------------------------------------------------------- */
 .modal {
-    display: none; /* Default tersembunyi */
+    /* PENTING: Display default adalah 'none', JS yang akan mengubahnya menjadi 'flex' */
+    display: none; 
     position: fixed;
-    z-index: 1001; /* Di atas footbar */
+    z-index: 1001; 
     left: 0;
     top: 0;
     width: 100%;
     height: 100%;
     overflow: auto;
-    background-color: rgba(0,0,0,0.4); /* Backdrop gelap */
-    /* Untuk memposisikan konten modal di tengah */
-    display: flex; 
-    justify-content: center;
+    background-color: rgba(0,0,0,0.4); 
+    /* Kami mempertahankan centering di sini, tetapi pastikan JS mengubah display dari 'none' ke 'flex' */
+    justify-content: center; 
     align-items: center;
 }
 
@@ -80,97 +227,14 @@ button {
     padding: 20px;
     border-radius: 12px;
     width: 80%;
+    max-width: 350px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
-/* Styling spesifik untuk Pop-up 'Add to?' (seperti di wireframe) */
 .add-to-options button {
     width: 100%;
     margin-bottom: 10px;
     background-color: #fff;
     border: 1px solid #ddd;
-}/* assets/css/global.css */
-
-/* --- TATA LETAK DASHBOARD UTAMA --- */
-.dashboard-main {
-    padding: 20px;
-}
-
-.quick-actions {
-    display: flex;
-    gap: 10px; /* Jarak antar tombol */
-    margin-bottom: 25px;
-}
-
-.quick-actions button {
-    flex: 1; /* Membuat kedua tombol berbagi lebar yang sama */
-    padding: 15px 10px;
-    background-color: #fff;
-    border: 1px solid #ddd;
-    font-size: 14px;
     color: #007aff;
-}
-
-/* --- LOG HARIAN MAKANAN (MEAL LOG) --- */
-.meal-log h4 {
-    margin-top: 20px;
-    margin-bottom: 10px;
-    color: #333;
-}
-
-.add-meal-btn {
-    width: 100%;
-    padding: 15px;
-    font-size: 20px;
-    background-color: #e9e9e9;
-    color: #007aff;
-    border: 1px dashed #ccc; /* Gaya garis putus-putus */
-    margin-top: 10px;
-}
-
-/* --- KARTU RENCANA KALORI (Sesuai Wireframe) --- */
-.calorie-plan-card {
-    background-color: #fff;
-    border-radius: 15px;
-    padding: 20px;
-    margin-bottom: 25px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* Sedikit bayangan */
-    text-align: center;
-}
-
-.calorie-plan-card h3 {
-    font-size: 14px;
-    color: #8e8e93;
-    margin-bottom: 5px;
-}
-
-#target-calorie {
-    font-size: 36px;
-    font-weight: 700;
-    color: #333;
-    display: inline-block;
-    margin-right: 10px;
-}
-
-#consumed-calorie {
-    font-size: 18px;
-    font-weight: 500;
-    color: #8e8e93;
-}
-
-/* --- PROGRESS BAR KALORI --- */
-.calorie-progress-bar {
-    width: 100%;
-    height: 10px;
-    background-color: #e9e9e9;
-    border-radius: 5px;
-    margin: 15px 0;
-    overflow: hidden; /* Penting untuk animasi progress */
-}
-
-.calorie-progress-fill {
-    height: 100%;
-    width: 0%; /* Diubah oleh JavaScript */
-    background-color: #34c759; /* Warna hijau untuk progress */
-    transition: width 0.5s ease-in-out; /* Animasi saat progress berubah */
 }
