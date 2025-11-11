@@ -1,28 +1,96 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CaptFood - Scan</title>
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"> 
-    
-    <link rel="stylesheet" href="../../assets/css/global.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scan – CAPTFOOD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f7fb; --ink:#0f172a;
+      --card:#fff; --line:#eef2ff;
+      --shadow:0 10px 30px rgba(15,23,42,.06);
+      --blue:#0ea5ff; --blue-ink:#fff;
+      --muted:#334155;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;color:var(--ink)}
+    .container{max-width:480px;margin:0 auto;padding:16px}
+    h1{font-size:22px;text-align:center;margin:10px 0 14px;font-weight:800}
+
+    /* Kartu kamera */
+    .card{
+      background:var(--card); border:1px solid var(--line); border-radius:22px; padding:12px;
+      box-shadow:var(--shadow); position:relative;
+    }
+    .viewport{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:3/4}
+    video{width:100%;height:100%;object-fit:cover;display:block}
+    .guides{position:absolute;inset:0;border-radius:14px;outline:2px solid rgba(255,255,255,.7);
+            box-shadow:0 0 0 9999px rgba(0,0,0,.18) inset;pointer-events:none}
+    .hint{position:absolute;left:12px;top:12px;background:#fff;color:#111;border-radius:999px;
+          padding:6px 10px;font-size:12px;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+
+    /* Bar kontrol di dalam kartu */
+    .controls{
+      display:flex; align-items:center; justify-content:center; gap:12px;
+      padding:14px 6px 6px;
+    }
+    .btn{
+      display:grid; place-items:center; border:none; cursor:pointer; background:#fff;
+    }
+    /* tombol kamera (besar, biru) */
+    .btn-capture{
+      width:68px; height:68px; border-radius:999px; background:var(--blue); color:var(--blue-ink);
+      box-shadow:0 12px 28px rgba(14,165,255,.45);
+    }
+    /* tombol putar (kecil, dashed) */
+    .btn-flip{
+      width:58px; height:58px; border-radius:999px; background:#fff; color:var(--muted);
+      outline:2px dashed #cfd5e7; outline-offset:-2px;
+    }
+    .btn svg{width:26px;height:26px}
+    canvas{display:none}
+  </style>
 </head>
 <body>
-    
-    <div id="header-placeholder"></div>
+  <div class="container">
+    <h1>Scan Here</h1>
 
-    <main class="scan-main">
-        <h1 style="text-align: center; margin-top: 20px;">Scan Content Area</h1>
-        <p style="text-align: center;">Tampilan akan dilanjutkan setelah layout dasar selesai.</p>
-    </main>
+    <div class="card">
+      <div class="viewport">
+        <video id="preview" playsinline autoplay muted></video>
+        <div class="guides" aria-hidden="true"></div>
+        <div class="hint" id="hint">Mengaktifkan kamera…</div>
+      </div>
 
-    <div id="footer-placeholder"></div>
-    
-    <script src="../../assets/js/layout.js"></script> 
-    <script src="../../assets/js/state.js"></script> 
-    <script src="scan.js"></script>
-    
+      <!-- Kontrol DI DALAM container -->
+      <div class="controls">
+        <button class="btn btn-capture" id="captureBtn" aria-label="Ambil foto">
+          <!-- ikon kamera -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3l2-3h8l2 3h3a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </button>
+
+        <button class="btn btn-flip" id="flipBtn" aria-label="Ganti kamera" title="Ganti kamera">
+          <!-- ikon flip -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <polyline points="23 20 23 14 17 14"></polyline>
+            <path d="M20.49 9A9 9 0 0 0 6.5 5.5L1 10"></path>
+            <path d="M3.51 15A9 9 0 0 0 17.5 18.5L23 14"></path>
+          </svg>
+        </button>
+      </div>
+
+      <canvas id="canvas"></canvas>
+    </div>
+  </div>
+
+  <script type="module" src="./scan.js"></script>
 </body>
 </html>
+ <script src="./scan.js" defer></script>
