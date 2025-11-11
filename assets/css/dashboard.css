@@ -51,7 +51,7 @@
 .calorie-graph-placeholder {
     width: 70px;
     height: 70px;
-    background-color: #e0e0e0;
+    background-color: #f9ebe2;
     border-radius: 50%;
     /* Placeholder Icon Styling */
 
@@ -62,7 +62,7 @@
 
 .calorie-graph-placeholder i {
     font-size: 2.2em; /* Ukuran ikon api yang besar */
-    color: #ff9500; /* Warna oranye atau merah untuk api */
+    color: #f97316; /* Warna oranye atau merah untuk api */
 }
 
 /* Progress Bar */
@@ -140,6 +140,61 @@
     color: #34c759;
 }
 
+:root {
+    --cal: #f97316;
+    --prot: #8b5cf6; /* Biru Keunguan */
+    --carb: #f59e0b; /* Oranye/Kuning Tua */
+    --fat: #06b6d4;  /* Biru Muda/Cyan */
+    --red: #ff3b30;  /* Merah untuk status 'over' */
+    --morning: #FFD700; /* Kuning Emas - Pagi */
+    --noon: #4682B4;    /* Biru Baja - Siang */
+    --evening: #4B0082; /* Indigo - Malam */
+    --snack: #66CC66;   /* Hijau Lemon - Snack */
+    --gray-bg: #e5e7eb; /* Abu-abu untuk campuran shadow */
+}
+
+/* --- PROTEIN --- */
+#protein-goal .goal-icon {
+    /* Icon Color */
+    color: var(--prot);
+    /* Background: 15% Prot + 85% Putih */
+    background: color-mix(in oklab, var(--prot) 15%, #fff);
+    /* Box Shadow: 35% Prot + 65% Abu-abu muda */
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--prot) 35%, #e5e7eb);
+}
+
+/* --- KARBOHIDRAT --- */
+#carbs-goal .goal-icon {
+    /* Icon Color */
+    color: var(--carb);
+    /* Background: 15% Carb + 85% Putih */
+    background: color-mix(in oklab, var(--carb) 15%, #fff);
+    /* Box Shadow: 35% Carb + 65% Abu-abu muda */
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--carb) 35%, #e5e7eb);
+}
+
+/* --- LEMAK --- */
+#fat-goal .goal-icon {
+    /* Icon Color */
+    color: var(--fat);
+    /* Background: 15% Fat + 85% Putih */
+    background: color-mix(in oklab, var(--fat) 15%, #fff);
+    /* Box Shadow: 35% Fat + 65% Abu-abu muda */
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--fat) 35%, #e5e7eb);
+}
+
+/* ----------------------------------------------------
+   4. STYLING STATUS (OVER vs LEFT)
+   ---------------------------------------------------- */
+
+.goal-status[data-status="over"] {
+    color: var(--red);
+}
+
+.goal-status[data-status="left"] {
+    /* Menggunakan warna netral/hijau, atau warna makro itu sendiri */
+    color: #34c759; /* Hijau Default */
+}
 
 /* --- MEAL QUICK ACCESS BUTTONS (4 Tombol dengan Ikon) --- */
 .meal-quick-access {
@@ -163,19 +218,55 @@
     border-radius: 12px;
 }
 
-.meal-icon {
-    width: 35px; /* Disesuaikan agar muat 4 tombol */
-    height: 35px;
-    background-color: #e0e0e0;
-    border-radius: 50%;
-    margin-bottom: 5px;
+.meal-btn .meal-icon {
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #666;
-    font-size: 18px;
+    width: 40px; 
+    height: 40px;
+    border-radius: 50%; 
+    margin-bottom: 4px;
+    font-size: 18px; 
 }
 
+
+/* ----------------------------------------------------
+   STYLING KHUSUS BERDASARKAN WAKTU MAKAN (data-meal)
+   ---------------------------------------------------- */
+
+/* --- 1. BREAKFAST (Kuning Emas - Pagi) --- */
+.meal-btn[data-meal="breakfast"] .meal-icon {
+    color: var(--morning);
+    background: color-mix(in oklab, var(--morning) 15%, #fff);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--morning) 35%, var(--gray-bg));
+}
+
+/* --- 2. LUNCH (Biru Baja - Siang) --- */
+.meal-btn[data-meal="lunch"] .meal-icon {
+    color: var(--noon);
+    background: color-mix(in oklab, var(--noon) 15%, #fff);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--noon) 35%, var(--gray-bg));
+}
+
+/* --- 3. DINNER (Indigo - Malam) --- */
+.meal-btn[data-meal="dinner"] .meal-icon {
+    color: var(--evening);
+    background: color-mix(in oklab, var(--evening) 15%, #fff);
+    /* Catatan: Untuk warna yang sangat gelap, 35% mungkin masih terlalu gelap.
+       Kita bisa mengurangi persentase warna gelap di shadow menjadi 25% agar terlihat. */
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--evening) 25%, var(--gray-bg)); 
+}
+
+/* --- 4. SNACK (Hijau Lemon - Refreshing) --- */
+.meal-btn[data-meal="snack"] .meal-icon {
+    color: var(--snack);
+    background: color-mix(in oklab, var(--snack) 15%, #fff);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--snack) 35%, var(--gray-bg));
+}
+
+.meal-btn span {
+    font-weight: 500;
+}
 
 /* --- AI RECOMMENDATION SECTION (Scrollable) --- */
 .ai-recommendation-section h3 {
@@ -215,10 +306,22 @@
 
 .reco-image-placeholder {
     width: 100%;
-    height: 90px;
-    background-color: #e0e0e0;
-    border-radius: 8px;
-    margin-bottom: 8px;
+    /* Atur tinggi agar gambar berbentuk persegi */
+    padding-top: 100%; 
+    position: relative;
+    border-radius: 8px; /* Sudut membulat */
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+/* Gambar di dalam Placeholder Rekomendasi */
+.reco-image-placeholder img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Pastikan gambar mengisi kotak tanpa terdistorsi */
 }
 
 .reco-title {
@@ -252,13 +355,22 @@
     box-shadow: 0 2px 5px rgba(0,0,0,0.03);
 }
 
+/* ➡️ KODE DARI DUA BLOK DIGABUNGKAN MENJADI SATU DI SINI */
 .logged-image-placeholder {
     width: 60px;
     height: 60px;
-    background-color: #e0e0e0;
+    background-color: #e0e0e0; /* Warna fallback jika gambar gagal dimuat */
     border-radius: 8px;
     margin-right: 15px;
     flex-shrink: 0;
+    overflow: hidden; /* KRUSIAL: Memastikan gambar di dalamnya tidak keluar dari batas radius */
+}
+
+/* Styling untuk Gambar di dalam Placeholder (KRUSIAL) */
+.logged-image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Memastikan gambar mengisi area tanpa terdistorsi */
 }
 
 .logged-details {
@@ -295,6 +407,30 @@
     margin-left: 5px;
     margin-right: 2px;
     color: #666;
+}
+
+.logged-item .logged-nutrients i {
+    font-size: 14px; /* Sesuaikan ukuran jika perlu */
+    margin-left: 3px;
+    margin-right: 5px;
+}
+
+/* 2. Warna Protein (Drumstick/Tulang Ayam) */
+.logged-item .logged-nutrients i.fa-drumstick-bite,
+.logged-item .logged-nutrients i[data-macro="prot"] {
+    color: var(--prot);
+}
+
+/* 3. Warna Karbohidrat (Roti/Makanan) */
+.logged-item .logged-nutrients i.fa-bread-slice,
+.logged-item .logged-nutrients i[data-macro="carb"] {
+    color: var(--carb);
+}
+
+/* 4. Warna Lemak (Keju/Pizza) */
+.logged-item .logged-nutrients i.fa-cheese,
+.logged-item .logged-nutrients i[data-macro="fat"] {
+    color: var(--fat);
 }
 
 .logged-time {

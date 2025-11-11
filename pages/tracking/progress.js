@@ -362,4 +362,25 @@ document.addEventListener('DOMContentLoaded', () => {
     initNutrientChart(); 
     
     hidePlaceholders(); 
+
+    function initProgress() {
+        console.log('=== Initializing Progress Page ===');
+        
+        // Cek wajib: Pastikan fungsi state sudah tersedia
+        if (typeof getAppState !== 'function' || typeof getDailyLog !== 'function') {
+            console.error('❌ State functions are not available!');
+            return;
+        }
+        
+        renderBodyMetrics();
+        renderDailySummary();
+        renderNutrientChart();
+        renderWeightTrendChart();
+        renderCalorieTrendChart();
+        
+        console.log('✅ Progress page initialized');
+    }
+    
+    // ➡️ KRUSIAL: Gunakan timeout yang aman
+    setTimeout(initProgress, 150);
 });

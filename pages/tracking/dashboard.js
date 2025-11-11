@@ -175,10 +175,17 @@ const renderRecentLogged = () => {
             ${meal.nutrients?.c ?? 0}g <i class="fas fa-bread-slice"></i> 
             ${meal.nutrients?.f ?? 0}g <i class="fas fa-cheese"></i>
         `;
+
+        const imageUrl = meal.imageUrl || 'https://images.unsplash.com/photo-1630315500315-43112e2bfd88?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2146';
+        const protein = meal.protein ?? 0;
+        const carbs = meal.carbs ?? 0;
+        const fat = meal.fat ?? 0;
         
         const itemHTML = `
             <div class="logged-item">
-                <div class="logged-image-placeholder"></div>
+                <div class="logged-image-placeholder">
+                    <img src="${imageUrl}" alt="${meal.name}">
+                </div>
                 <div class="logged-details">
                     <p class="logged-food-name">${meal.foodName}</p>
                     <small class="logged-meal-type">${meal.mealType}</small>

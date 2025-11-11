@@ -38,13 +38,13 @@
                 </div>
 
                 <div class="goal-card" id="carbs-goal">
-                    <div class="goal-icon"><i class="fa-solid fa-bowl-food"></i></div> 
+                    <div class="goal-icon"><i class="fa-solid fa-bread-slice"></i></div> 
                     <p class="goal-title">Carbs</p>
                     <p class="goal-status" data-status="left">20g Left</p> 
                 </div>
 
                 <div class="goal-card" id="fat-goal">
-                    <div class="goal-icon"><i class="fa-solid fa-pizza-slice"></i></div> 
+                    <div class="goal-icon"><i class="fa-solid fa-droplet"></i></div> 
                     <p class="goal-title">Fat</p>
                     <p class="goal-status" data-status="left">9g Left</p> 
                 </div>
@@ -74,53 +74,79 @@
             <h3>Try AI Menu Recommendation</h3>
             <div class="recommendation-cards-container">
                 <div class="recommendation-card">
-                    <div class="reco-image-placeholder"></div>
+                    <div class="reco-image-placeholder">
+                        <img src="https://images.unsplash.com/photo-1630315500315-43112e2bfd88?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2146" alt="Ayam Bakar (Grilled Chicken)">
+                    </div>
                     <p class="reco-title">Ayam Bakar Pak Yanto</p>
                     <p class="reco-details">1 Porsi · 350 Kalori</p>
                 </div>
                 <div class="recommendation-card">
-                    <div class="reco-image-placeholder"></div>
+                    <div class="reco-image-placeholder">
+                        <img src="https://images.unsplash.com/photo-1680674774705-90b4904b3a7f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2370" alt="Nasi Goreng (Fried Rice)">
+                    </div>
                     <p class="reco-title">Nasi Goreng Khas</p>
                     <p class="reco-details">1 Porsi · 400 Kalori</p>
                 </div>
                 <div class="recommendation-card">
-                    <div class="reco-image-placeholder"></div>
+                    <div class="reco-image-placeholder">
+                        <img src="https://images.unsplash.com/photo-1630910104722-21fe97230ef9?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=3556" alt="Sayur Asem (Sour Vegetable Soup)">
+                    </div>
                     <p class="reco-title">Sayur Asem Segar</p>
                     <p class="reco-details">1 Porsi · 150 Kalori</p>
                 </div>
             </div>
         </section>
-
+        
         <section class="recent-logged-section">
             <h3>Recent Logged:</h3>
             <div id="recent-logged-list">
                 <div class="logged-item">
-                    <div class="logged-image-placeholder"></div>
+                    <div class="logged-image-placeholder">
+                        <img src="https://images.unsplash.com/photo-1733105666420-729679827ba1?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2370" alt="Roti Keju Telur">
+                    </div>
                     <div class="logged-details">
                         <p class="logged-food-name">Breads cheese with eggs</p>
                         <small class="logged-meal-type">Dinner</small>
                         <p class="logged-calorie">230 Calories</p>
-                        <p class="logged-nutrients">20g <i class="fas fa-drumstick-bite"></i> 10g <i class="fas fa-bread-slice"></i> 9g <i class="fas fa-cheese"></i></p>
+                        <p class="logged-nutrients">
+                            20g <i class="fas fa-drumstick-bite" data-macro="prot"></i> 
+                            10g <i class="fas fa-bread-slice" data-macro="carb"></i> 
+                            9g <i class="fas fa-cheese" data-macro="fat"></i>
+                        </p>
                     </div>
                     <div class="logged-time">18.30</div>
                 </div>
+                
                 <div class="logged-item">
-                    <div class="logged-image-placeholder"></div>
+                    <div class="logged-image-placeholder">
+                        <img src="https://images.unsplash.com/photo-1626388901416-8360d0505b29?q=80&w=100&h=100&auto=format&fit=crop" alt="Chicken Breast">
+                    </div>
                     <div class="logged-details">
                         <p class="logged-food-name">Chicken Breast</p>
                         <small class="logged-meal-type">Lunch</small>
                         <p class="logged-calorie">230 Calories</p>
-                        <p class="logged-nutrients">20g <i class="fas fa-drumstick-bite"></i> 10g <i class="fas fa-bread-slice"></i> 9g <i class="fas fa-cheese"></i></p>
+                        <p class="logged-nutrients">
+                            20g <i class="fas fa-drumstick-bite" data-macro="prot"></i> 
+                            10g <i class="fas fa-bread-slice" data-macro="carb"></i> 
+                            9g <i class="fas fa-cheese" data-macro="fat"></i>
+                        </p>
                     </div>
                     <div class="logged-time">13.09</div>
                 </div>
+        
                 <div class="logged-item">
-                    <div class="logged-image-placeholder"></div>
+                    <div class="logged-image-placeholder">
+                        <img src="https://images.unsplash.com/photo-1750127885334-5d983eb7967b?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2834" alt="Bubur Ayam">
+                    </div>
                     <div class="logged-details">
                         <p class="logged-food-name">Bubur Ayam</p>
                         <small class="logged-meal-type">Breakfast</small>
                         <p class="logged-calorie">230 Calories</p>
-                        <p class="logged-nutrients">20g <i class="fas fa-drumstick-bite"></i> 10g <i class="fas fa-bread-slice"></i> 9g <i class="fas fa-cheese"></i></p>
+                        <p class="logged-nutrients">
+                            20g <i class="fas fa-drumstick-bite" data-macro="prot"></i> 
+                            10g <i class="fas fa-bread-slice" data-macro="carb"></i> 
+                            9g <i class="fas fa-cheese" data-macro="fat"></i>
+                        </p>
                     </div>
                     <div class="logged-time">09.09</div>
                 </div>

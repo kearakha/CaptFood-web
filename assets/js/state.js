@@ -31,7 +31,8 @@ const DEFAULT_STATE = {
                 protein: 20, 
                 carbs: 10, 
                 fat: 9, 
-                time: '07:30' 
+                time: '07:30',
+                imageUrl: "https://images.unsplash.com/photo-1733105666420-729679827ba1?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2370"
             },
             { 
                 type: 'Lunch', 
@@ -40,7 +41,8 @@ const DEFAULT_STATE = {
                 protein: 45, 
                 carbs: 5, 
                 fat: 18, 
-                time: '13:09' 
+                time: '13:09',
+                imageUrl: "https://images.unsplash.com/photo-1577194509876-4bb24787a641?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2370"
             },
             { 
                 type: 'Dinner', 
@@ -49,7 +51,8 @@ const DEFAULT_STATE = {
                 protein: 35, 
                 carbs: 60, 
                 fat: 15, 
-                time: '19:00' 
+                time: '19:00' ,
+                imageUrl: "https://images.unsplash.com/photo-1750127885334-5d983eb7967b?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2834"
             },
         ],
     },
@@ -81,26 +84,14 @@ let currentAppState = JSON.parse(JSON.stringify(DEFAULT_STATE));
 // ----------------------------------------------------
 
 function saveAppState() {
-    localStorage.setItem(APP_KEY, JSON.stringify(currentAppState));
-    console.log('State saved:', currentAppState);
+    // KITA TIDAK MELAKUKAN SAVE DI TAHAP INI
+    console.warn('LocalStorage save is disabled for stability check.');
 }
 
+/** Memuat state dari localStorage (Tidak efektif saat debugging ini). */
 function loadAppState() {
-    const serializedState = localStorage.getItem(APP_KEY);
-    
-    if (serializedState === null) {
-        console.log('No state in localStorage, using default');
-        return JSON.parse(JSON.stringify(DEFAULT_STATE));
-    }
-    
-    try {
-        const loaded = JSON.parse(serializedState);
-        console.log('State loaded from localStorage:', loaded);
-        return loaded;
-    } catch (e) {
-        console.error("Failed to parse state, using default.", e);
-        return JSON.parse(JSON.stringify(DEFAULT_STATE));
-    }
+    // KITA SELALU MENGGUNAKAN DEFAULT
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
 }
 
 function getAppState() {
@@ -237,22 +228,7 @@ function updateTargetWeight(newTarget) {
 // INISIALISASI
 // ----------------------------------------------------
 
-console.log('=== Initializing state.js ===');
-
-// ✅ PERBAIKAN: Load state dengan benar
-try {
-    currentAppState = loadAppState();
-    
-    // Jika localStorage kosong, simpan default
-    if (localStorage.getItem(APP_KEY) === null) {
-        console.log('💾 First time - saving default state');
-        saveAppState();
-    }
-    
-    console.log('✅ State initialized successfully');
-    console.log('Current state:', currentAppState);
-    
-} catch (e) {
-    console.error('❌ Failed to initialize state:', e);
-    currentAppState = JSON.parse(JSON.stringify(DEFAULT_STATE));
-}
+console.log('=== Initializing state.js - FORCED DEFAULT ===');
+// ➡️ currentAppState sudah di-set di atas. Tidak ada inisialisasi lagi di sini.
+// Hapus semua logika pengecekan localStorage di bawah.
+console.log('✅ State initialized successfully');
